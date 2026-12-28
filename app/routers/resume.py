@@ -13,7 +13,7 @@ router = APIRouter()
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-MODEL_PATH = os.path.join(BASE_DIR, "models", "best_resume_classifier.joblib")
+MODEL_PATH = os.path.join(BASE_DIR, "models", "compressed_model.joblib")
 JOB_DATA_PATH = os.path.join(BASE_DIR, "dataset", "job_descriptions.csv")
 
 model = joblib.load(MODEL_PATH)
