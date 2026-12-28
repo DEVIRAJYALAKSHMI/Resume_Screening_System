@@ -1,0 +1,30 @@
+                        precision    recall  f1-score   support
+
+            ACCOUNTANT       0.52      0.94      0.67        18
+              ADVOCATE       0.92      0.67      0.77        18
+           AGRICULTURE       1.00      0.56      0.71         9
+               APPAREL       0.78      0.50      0.61        14
+                  ARTS       0.80      0.27      0.40        15
+            AUTOMOBILE       1.00      0.60      0.75         5
+              AVIATION       0.88      0.78      0.82        18
+               BANKING       0.93      0.76      0.84        17
+                   BPO       1.00      0.33      0.50         3
+  BUSINESS-DEVELOPMENT       0.88      0.83      0.86        18
+                  CHEF       0.78      0.78      0.78        18
+          CONSTRUCTION       0.89      0.94      0.91        17
+            CONSULTANT       0.91      0.56      0.69        18
+              DESIGNER       0.75      0.94      0.83        16
+         DIGITAL-MEDIA       0.83      0.71      0.77        14
+           ENGINEERING       0.81      0.94      0.87        18
+               FINANCE       0.77      0.56      0.65        18
+               FITNESS       0.76      0.72      0.74        18
+            HEALTHCARE       0.62      0.56      0.59        18
+                    HR       0.75      0.94      0.83        16
+INFORMATION-TECHNOLOGY       0.75      1.00      0.86        18
+      PUBLIC-RELATIONS       0.68      0.81      0.74        16
+                 SALES       0.68      0.94      0.79        18
+               TEACHER       0.65      1.00      0.79        15
+
+              accuracy                           0.76       373
+             macro avg       0.81      0.74      0.74       373
+          weighted avg       0.79      0.76      0.75       373

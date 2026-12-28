@@ -1,0 +1,10 @@
+
+job_id,job_title,category,required_skills,job_description
+1,Python Developer,IT,"Python, Django, FastAPI, SQL","Develop Python applications and REST APIs using Django and FastAPI."
+2,Data Analyst,Data Science,"Python, SQL, Excel, Power BI, Pandas","Analyze business data, create reports and build dashboards."
+3,Machine Learning Engineer,Data Science,"Python, Machine Learning, Scikit-learn, NLP","Build machine learning models and deploy predictive solutions."
+4,Web Developer,Web Development,"HTML, CSS, JavaScript, React","Develop responsive websites and interactive web applications."
+5,HR Executive,HR,"Recruitment, Communication, MS Excel","Manage recruitment, employee records and HR operations."
+6,Java Developer,IT,"Java, Spring Boot, SQL, REST API","Develop backend applications using Java and Spring Boot."
+7,Data Scientist,Data Science,"Python, Statistics, Machine Learning, Pandas","Build predictive models and perform statistical analysis."
+8,Frontend Developer,Web Development,"HTML, CSS, JavaScript, Bootstrap","Create user-friendly frontend interfaces."

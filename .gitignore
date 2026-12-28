@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+temp_resume.pdf
+dataset/Resume.csv
+dataset/cleaned_resumes.csv
+dataset/nlp_processed_resumes.csv
+models/best_resume_classifier.joblib

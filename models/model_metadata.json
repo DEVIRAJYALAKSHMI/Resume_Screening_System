@@ -1,0 +1,33 @@
+{
+    "best_algorithm": "Random Forest",
+    "test_accuracy": 0.7613941018766756,
+    "test_precision_macro": 0.8060777664713253,
+    "test_recall_macro": 0.7350417250233429,
+    "test_f1_macro": 0.7407941494140168,
+    "categories": [
+        "ACCOUNTANT",
+        "ADVOCATE",
+        "AGRICULTURE",
+        "APPAREL",
+        "ARTS",
+        "AUTOMOBILE",
+        "AVIATION",
+        "BANKING",
+        "BPO",
+        "BUSINESS-DEVELOPMENT",
+        "CHEF",
+        "CONSTRUCTION",
+        "CONSULTANT",
+        "DESIGNER",
+        "DIGITAL-MEDIA",
+        "ENGINEERING",
+        "FINANCE",
+        "FITNESS",
+        "HEALTHCARE",
+        "HR",
+        "INFORMATION-TECHNOLOGY",
+        "PUBLIC-RELATIONS",
+        "SALES",
+        "TEACHER"
+    ]
+}
