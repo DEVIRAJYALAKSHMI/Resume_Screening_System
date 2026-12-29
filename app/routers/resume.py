@@ -1,5 +1,5 @@
 
-import fitz
+import pymupdf
 import shutil
 import os
 import joblib
@@ -41,7 +41,7 @@ async def analyze_resume(file: UploadFile = File(...)):
             temp_path = temp_file.name
             shutil.copyfileobj(file.file, temp_file)
 
-        with fitz.open(temp_path) as doc:
+        with pymupdf.open(temp_path) as doc:
             resume_text = "\n".join(
                 page.get_text() for page in doc
             )
