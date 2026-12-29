@@ -1,4 +1,3 @@
-
 const resumeFile = document.getElementById("resumeFile");
 const analyzeBtn = document.getElementById("analyzeBtn");
 const statusMessage = document.getElementById("statusMessage");
@@ -7,58 +6,65 @@ const results = document.getElementById("results");
 const predictedCategory = document.getElementById("predictedCategory");
 const jobRecommendations = document.getElementById("jobRecommendations");
 
+const API_URL =
+    "https://resume-screening-backend-ksnl.onrender.com/api/analyze-resume";
+
 analyzeBtn.addEventListener("click", async () => {
 
     const file = resumeFile.files[0];
 
-    // Check file selection
     if (!file) {
         statusMessage.textContent = "Please select a PDF resume!";
         statusMessage.style.color = "red";
         return;
     }
 
-    // Check PDF format
     if (!file.name.toLowerCase().endsWith(".pdf")) {
         statusMessage.textContent = "Only PDF files are allowed!";
         statusMessage.style.color = "red";
         return;
     }
 
-    // Prepare form data
     const formData = new FormData();
     formData.append("file", file);
 
     try {
         analyzeBtn.disabled = true;
         analyzeBtn.textContent = "Analyzing...";
-        statusMessage.textContent = "Please wait. Analyzing your resume...";
-        statusMessage.style.color = "#4f46e5";
 
+        statusMessage.textContent =
+            "Please wait. Analyzing your resume...";
+
+        statusMessage.style.color = "#4f46e5";
         results.hidden = true;
 
-        // Connect to FastAPI
-        const response = await fetch(
-            "https://resume-screening-backend-ksnl.onrender.com/api/analyze-resume",
-            {
-                method: "POST",
-                body: formData
-            }
-        );
+        const response = await fetch(API_URL, {
+            method: "POST",
+            body: formData
+        });
 
-        const data = await response.json();
+        let data;
 
-        if (!response.ok) {
-            throw new Error(data.detail || "Resume analysis failed.");
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error(
+                `Server returned an invalid response. Status: ${response.status}`
+            );
         }
 
-        // Display predicted category
-        predictedCategory.textContent = data.predicted_category;
+        if (!response.ok) {
+            throw new Error(
+                data.detail || `Server error: ${response.status}`
+            );
+        }
 
-        // Display job recommendations
+        predictedCategory.textContent =
+            data.predicted_category || "Not available";
+
         jobRecommendations.innerHTML = "";
 
-        data.recommendations.forEach((job, index) => {
+        (data.recommendations || []).forEach((job, index) => {
 
             const matchingSkills = job.matching_skills || [];
             const missingSkills = job.missing_skills || [];
@@ -86,18 +92,14 @@ analyzeBtn.addEventListener("click", async () => {
                 </p>
 
                 <p class="match">
-                    Match: ${Number(job.match_percentage).toFixed(2)}%
+                    Match: ${Number(job.match_percentage || 0).toFixed(2)}%
                 </p>
 
                 <p class="skill-heading">Matching Skills</p>
-                <div class="skill-list">
-                    ${matchingHTML}
-                </div>
+                <div class="skill-list">${matchingHTML}</div>
 
                 <p class="skill-heading">Missing Skills</p>
-                <div class="skill-list">
-                    ${missingHTML}
-                </div>
+                <div class="skill-list">${missingHTML}</div>
             `;
 
             jobRecommendations.appendChild(jobCard);
@@ -105,15 +107,17 @@ analyzeBtn.addEventListener("click", async () => {
 
         results.hidden = false;
 
-        statusMessage.textContent = "Resume analyzed successfully!";
+        statusMessage.textContent =
+            "Resume analyzed successfully!";
+
         statusMessage.style.color = "green";
 
     } catch (error) {
 
+        console.error("Resume Analysis Error:", error);
+
         statusMessage.textContent = error.message;
         statusMessage.style.color = "red";
-
-        console.error("Error:", error);
 
     } finally {
 
