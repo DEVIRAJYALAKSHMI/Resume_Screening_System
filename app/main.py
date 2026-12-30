@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import resume
@@ -17,7 +16,6 @@ app.add_middleware(
         "http://localhost:5500",
         "https://resume-screening-frontend-q2rz.onrender.com"
     ],
-
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -29,7 +27,6 @@ app.include_router(
     prefix="/api",
     tags=["Resume Analysis"]
 )
-
 
 @app.get("/")
 def home():
